@@ -11,6 +11,7 @@ Personal profile overlay repository for [`dotfiles`](https://github.com/diegolra
 - `claude/` — Personal Claude Code model/effort preferences and instructions.
 - `t3/` — Personal T3 Code provider configuration (`antigravity`, `claudeAgent`, `codex` disabled).
 - `skills/` — Personal cross-agent `SKILL.md` skills.
-- `macos/` — Explicit opt-in macOS hardening scripts (never auto-run by `chezmoi apply`):
+- `macos/` — Explicit opt-in macOS hardening scripts and profiles (never auto-run by `chezmoi apply`):
   - `macos/enable-firewall.sh` — Enables the macOS Application Firewall and stealth mode (`sudo`, supports `--status`, `--dry-run`, `--disable`).
   - `macos/install-telemetry-launchagent.sh` — Installs a user-domain LaunchAgent (`~/Library/LaunchAgents/local.dotfiles.telemetry-env.plist`) and named helper (`~/.local/bin/dotfiles-telemetry-env`, no `sudo`) setting telemetry opt-out variables in the macOS GUI session via `launchctl setenv` (supports `--status`, `--dry-run`, `--uninstall`).
+  - `macos/libredns-noads-doh.mobileconfig` — System-scoped (`PayloadScope: System`) macOS Encrypted DNS (DoH) profile for LibreDNS No Ads (`https://doh.libredns.gr/noads`, bootstrap `116.202.176.26`); open and install via **System Settings → General → Device Management** (machine-wide across all accounts).
